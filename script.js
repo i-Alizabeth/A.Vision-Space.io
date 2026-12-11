@@ -34,16 +34,4 @@
   try { savedLanguage = localStorage.getItem('avision-language') || 'zh'; } catch (_) { /* Use Chinese by default. */ }
   applyLanguage(savedLanguage);
   languageButtons.forEach((button) => button.addEventListener('click', () => applyLanguage(button.dataset.lang)));
-
-  // Slow orbital loop as the backdrop. Loaded only on wide screens and when the
-  // visitor has not asked for reduced motion, so phones keep the still image.
-  const backdrop = document.querySelector('.space-video');
-  const canPlay = window.matchMedia('(min-width: 900px)').matches
-    && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (backdrop && canPlay && backdrop.dataset.src) {
-    backdrop.addEventListener('playing', () => backdrop.classList.add('is-playing'), { once: true });
-    backdrop.src = backdrop.dataset.src;
-    const attempt = backdrop.play();
-    if (attempt && attempt.catch) attempt.catch(() => {});
-  }
 })();
